@@ -8,9 +8,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
 
     <link rel="stylesheet" href="style.css">
 </head>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 <body>
 
     <header class="main-header">
@@ -28,7 +30,10 @@
 
     <main>
         <section id="hero">
-            <canvas id="hero-canvas"></canvas>
+            <video autoplay muted loop playsinline id="hero-video">
+                <source src="hero-video.mp4" type="video/mp4">
+                Browserul tău nu suportă tag-ul video.
+            </video>
             <div class="hero-content fade-in">
                 <h1>Puterea viitorului este energia solară</h1>
                 <p>Trustul de Construcții ZALMOXA – Sisteme fotovoltaice complete pentru firme și locuințe</p>
@@ -84,20 +89,53 @@
 
         <section id="galerie" class="content-section">
             <div class="container animate-on-scroll">
-                <h2>Proiecte de Referință</h2>
-                <div class="gallery-grid">
-                    <div class="gallery-item">
-                        <img src="https://placehold.co/600x400/0a0a14/39ff14?text=Casă+Rezidențială" alt="Panouri solare pe acoperiș rezidențial">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://placehold.co/600x400/0a0a14/00f7ff?text=Hală+Industrială" alt="Panouri solare pe hală industrială">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="https://placehold.co/600x400/0a0a14/f7ff00?text=Montaj+pe+Sol" alt="Panouri solare montate pe sol">
-                    </div>
+              <h2>Proiecte de Referință</h2>
+              <div class="swiper mySwiper">
+                <div class="swiper-wrapper">
+                  <div class="swiper-slide">
+                    <img src="Image (2).jpg">
+                  </div>
+                  <div class="swiper-slide">
+                    <img src="Image (3).jpg">
+                  </div>
+                  <div class="swiper-slide">
+                    <img src="Image (4).jpg">
+                  </div>
+                  <div class="swiper-slide">
+                    <img src="Image (6).jpg">
+                  </div>
+                  <div class="swiper-slide">
+                    <img src="Image (7).jpg">
+                  </div>
+                  <div class="swiper-slide">
+                    <img src="Image (8).jpg">
+                  </div>
+                  <div class="swiper-slide">
+                    <img src="Image (9).jpg">
+                  </div>
+                  <div class="swiper-slide">
+                    <img src="Image (10).jpg">
+                  </div>
+                  <div class="swiper-slide">
+                    <img src="Image (11).jpg">
+                  </div>
+                  <div class="swiper-slide">
+                    <img src="Image (12).jpg">
+                  </div>
+                  <div class="swiper-slide">
+                    <img src="Image (13).jpg">
+                  </div>
+                  <div class="swiper-slide">
+                    <img src="Image (14).jpg">
+                  </div>
                 </div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-pagination"></div>
+              </div>
             </div>
-        </section>
+          </section>
+                 
 
         <section id="contact" class="content-section">
             <div class="container animate-on-scroll">
@@ -110,7 +148,7 @@
                         <a href="tel:+40712345678" class="contact-link">+40 745 915 532</a>
                         <a href="mailto:alberto.mitroi@email.com" class="contact-link">mitroialbertoionut@email.com</a>
                     </div>
-                    <form class="contact-form">
+                    <form id="contact-form" class="contact-form" action="https://formspree.io/f/xovnpang" method="POST">
                         <div class="form-group">
                             <input type="text" id="name" name="name" placeholder="Numele tău" required>
                         </div>
@@ -121,7 +159,8 @@
                             <textarea id="message" name="message" placeholder="Mesajul tău" required></textarea>
                         </div>
                         <button type="submit" class="cta-button">Trimite mesaj</button>
-                    </form>
+                    </form>                    
+                    <div id="form-message" style="margin-top:10px; color:var(--primary-glow);"></div>
                 </div>
             </div>
         </section>
@@ -132,5 +171,26 @@
     </footer>
 
     <script src="script.js"></script>
+    <script>
+        var swiper = new Swiper(".mySwiper", {
+          loop: true,
+          centeredSlides: true,
+          slidesPerView: 1.5,
+          spaceBetween: 10,
+          autoplay: {
+            delay: 3000,
+            disableOnInteraction: false,
+          },
+          pagination: {
+            el: ".swiper-pagination",
+            clickable: true,
+          },
+          navigation: {
+            nextEl: ".swiper-button-next",
+            prevEl: ".swiper-button-prev",
+          },
+        });
+        </script>
+           
 </body>
 </html>

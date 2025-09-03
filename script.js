@@ -96,11 +96,30 @@ document.addEventListener("DOMContentLoaded", function() {
         init();
     });
     
-    const contactForm = document.querySelector('.contact-form');
-    contactForm.addEventListener('submit', (e) => {
+    const form = document.getElementById('contact-form');
+    const msg = document.getElementById('form-message');
+    
+    form.addEventListener('submit', function(e) {
         e.preventDefault();
-        alert('Mesajul tău a fost trimis cu succes! Vom reveni în cel mai scurt timp.');
-        contactForm.reset();
+    
+        const formData = new FormData(form);
+    
+        fetch(form.action, {
+            method: form.method,
+            body: formData,
+            headers: {
+                'Accept': 'application/json'
+            }
+        }).then(response => {
+            if (response.ok) {
+                msg.textContent = 'Mesajul tău a fost trimis cu succes! Vom reveni în cel mai scurt timp.';
+                form.reset();
+            } else {
+                msg.textContent = 'A apărut o eroare. Te rugăm să încerci din nou.';
+            }
+        }).catch(() => {
+            msg.textContent = 'A apărut o eroare. Te rugăm să încerci din nou.';
+        });
     });
-
+    
 });

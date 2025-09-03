@@ -39,6 +39,7 @@ h2 {
 }
 
 p {
+    font-size: 1.25rem;
     line-height: 1.7;
     color: var(--text-muted);
     max-width: 700px;
@@ -117,13 +118,24 @@ p {
 
 #hero {
     height: 100vh;
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
-    position: relative;
+    overflow: hidden;
     color: #fff;
-    padding: 0 20px;
+}
+
+#hero-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+    filter: brightness(0.5) contrast(1.2);
 }
 
 #hero-canvas {
@@ -146,7 +158,7 @@ p {
 }
 
 #hero p {
-    font-size: 1.2rem;
+    font-size: 1.5rem;
     color: var(--text-muted);
     margin-bottom: 2rem;
     max-width: 600px;
@@ -323,3 +335,32 @@ textarea {
         flex-direction: column;
     }
 }
+
+.swiper {
+    width: 100%;
+    max-width: 1000px;
+    height: 500px;
+  }
+  
+  .swiper-slide {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.3s ease, filter 0.3s ease;
+  }
+  
+  .swiper-slide img {
+    width: 80%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 12px;
+    filter: blur(0);
+    transition: filter 0.3s ease, transform 0.3s ease;
+  }
+  
+  .swiper-slide-prev img,
+  .swiper-slide-next img {
+    width: 60%;
+    filter: blur(4px);
+  }
+    
